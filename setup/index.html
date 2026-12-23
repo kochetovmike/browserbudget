@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-href" content="../">
+  <title>Categories &amp; accounts | BrowserBudget</title>
+  <meta name="description" content="Your spending categories and accounts.">
+  <link rel="icon" type="image/svg+xml" href="../src/favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-title" content="BrowserBudget">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="setup">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="sidenav" id="sidebar"></aside>
+  <div class="content">
+    <main id="main" class="wrap tool-page">
+      <header>
+        <h1>Categories &amp; accounts</h1>
+        <p class="lead">Rename the presets, add your own, and set a monthly limit where you want one.</p>
+      </header>
+      <section class="card" aria-labelledby="categories-title">
+        <div class="toolbar"><h2 id="categories-title">Categories</h2><button type="button" class="ghost" data-key="categories" data-action="add">Add category</button></div>
+        <div id="categories-list"></div>
+      </section>
+      <section class="card" aria-labelledby="accounts-title">
+        <div class="toolbar"><h2 id="accounts-title">Accounts</h2><button type="button" class="ghost" data-key="accounts" data-action="add">Add account</button></div>
+        <div id="accounts-list"></div>
+        <p class="note">An entry that is in use can be archived: it disappears from the forms, and old expenses keep it.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-credit">
+          <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/" target="_blank" rel="noopener">kochetovmike</a></p>
+          <p class="footer-note">Your data stays in this browser. Nothing is uploaded.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kochetovmike/browserbudget" target="_blank" rel="noopener">Source</a></li>
+          <li><a href="https://kochetovmike.github.io/browsertools/" target="_blank" rel="noopener">BrowserTools</a></li>
+          <li><a href="https://rigvet.com/" target="_blank" rel="noopener">Rigvet</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../src/core.js"></script>
+<script src="../src/store.js"></script>
+<script src="../src/ui.js"></script>
+<script src="../src/pages/setup.js"></script>
+<script src="../src/nav.js"></script>
+<script src="../src/pwa.js"></script>
+
+</body>
+</html>

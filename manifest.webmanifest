@@ -1,0 +1,22 @@
+{
+  "name": "BrowserBudget",
+  "short_name": "BrowserBudget",
+  "description": "Expense tracking in the browser: categories, accounts and recurring payments. Everything stays on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F0F0F",
+  "theme_color": "#0F0F0F",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Add expense", "url": "./?add" },
+    { "name": "Expenses", "url": "expenses/" },
+    { "name": "Recurring payments", "url": "recurring/" }
+  ]
+}

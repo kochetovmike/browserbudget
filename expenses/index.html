@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-href" content="../">
+  <title>Expenses | BrowserBudget</title>
+  <meta name="description" content="Add, find and edit your expenses.">
+  <link rel="icon" type="image/svg+xml" href="../src/favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-title" content="BrowserBudget">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="expenses">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="sidenav" id="sidebar"></aside>
+  <div class="content">
+    <main id="main" class="wrap tool-page">
+      <header>
+        <h1>Expenses</h1>
+        <p class="lead">Everything you spent, including recurring payments once they are due.</p>
+      </header>
+      <div class="toolbar"><button type="button" data-add-expense>Add expense</button></div>
+      <form id="filters" class="card filters" aria-label="Filters">
+        <div class="selects"></div>
+        <label class="field"><span>Search</span><input type="search" name="q" placeholder="Note or category" autocomplete="off"></label>
+      </form>
+      <section id="results" aria-label="Expenses"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-credit">
+          <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/" target="_blank" rel="noopener">kochetovmike</a></p>
+          <p class="footer-note">Your data stays in this browser. Nothing is uploaded.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kochetovmike/browserbudget" target="_blank" rel="noopener">Source</a></li>
+          <li><a href="https://kochetovmike.github.io/browsertools/" target="_blank" rel="noopener">BrowserTools</a></li>
+          <li><a href="https://rigvet.com/" target="_blank" rel="noopener">Rigvet</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../src/core.js"></script>
+<script src="../src/store.js"></script>
+<script src="../src/ui.js"></script>
+<script src="../src/pages/expenses.js"></script>
+<script src="../src/nav.js"></script>
+<script src="../src/pwa.js"></script>
+
+</body>
+</html>

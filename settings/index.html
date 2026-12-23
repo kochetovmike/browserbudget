@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-href" content="../">
+  <title>Settings &amp; data | BrowserBudget</title>
+  <meta name="description" content="Currency, budget file and export.">
+  <link rel="icon" type="image/svg+xml" href="../src/favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-title" content="BrowserBudget">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="settings">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="sidenav" id="sidebar"></aside>
+  <div class="content">
+    <main id="main" class="wrap tool-page">
+      <header>
+        <h1>Settings &amp; data</h1>
+        <p class="lead">Your data lives in this browser only. Save it to a file to back it up or move it to another device.</p>
+      </header>
+      <section class="card" aria-labelledby="file-title">
+        <h2 id="file-title">Budget file</h2>
+        <div class="controls">
+          <button type="button" id="file-save" hidden>Save</button>
+          <button type="button" class="ghost" id="file-save-as">Save as&hellip;</button>
+          <button type="button" class="ghost" id="file-open">Open&hellip;</button>
+          <button type="button" class="ghost" id="csv">Export CSV</button>
+        </div>
+        <p class="note" id="file-status" role="status"></p>
+        <p class="note">Clearing the browser data deletes everything here. Safari also deletes it after seven days without a visit, unless the app is installed.</p>
+      </section>
+      <section class="card" aria-labelledby="currency-title">
+        <h2 id="currency-title">Currency</h2>
+        <div class="controls"><select class="fmt" id="currency" aria-labelledby="currency-title"></select></div>
+        <p class="note">One currency for all entries. Changing it does not convert amounts.</p>
+      </section>
+      <section class="card" aria-labelledby="delete-title">
+        <h2 id="delete-title">Delete data</h2>
+        <p class="note" id="counts"></p>
+        <p><button type="button" class="ghost" id="delete-all">Delete everything&hellip;</button></p>
+      </section>
+      <section class="card about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <ul class="points">
+          <li><b>Author</b>: <a href="https://kochetovmike.github.io/" target="_blank" rel="noopener">kochetovmike</a></li>
+          <li><b>License</b>: MIT</li>
+          <li><b>Source</b>: <a href="https://github.com/kochetovmike/browserbudget" target="_blank" rel="noopener">github.com/kochetovmike/browserbudget</a></li>
+          <li><b>Privacy</b>: no accounts, no tracking, no server.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-credit">
+          <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/" target="_blank" rel="noopener">kochetovmike</a></p>
+          <p class="footer-note">Your data stays in this browser. Nothing is uploaded.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kochetovmike/browserbudget" target="_blank" rel="noopener">Source</a></li>
+          <li><a href="https://kochetovmike.github.io/browsertools/" target="_blank" rel="noopener">BrowserTools</a></li>
+          <li><a href="https://rigvet.com/" target="_blank" rel="noopener">Rigvet</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../src/core.js"></script>
+<script src="../src/store.js"></script>
+<script src="../src/ui.js"></script>
+<script src="../src/files.js"></script>
+<script src="../src/pages/settings.js"></script>
+<script src="../src/nav.js"></script>
+<script src="../src/pwa.js"></script>
+
+</body>
+</html>
