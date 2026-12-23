@@ -97,6 +97,20 @@ test('normalize round-trips valid data and rejects broken files', () => {
   assert.throws(broken((d) => { d.recurring[0].schedule = every(40, 1, 'month'); }), /invalid schedule/);
 });
 
+test('filterExpenses combines filters, and toCsv exports only the given list', () => {
+  const data = withRule(rule(every(1, 1, 'month'), '2026-01-10'));
+  BB.postDue(data, '2026-03-10');
+  data.expenses.push({ id: 'x', date: '2026-02-10', amount: 500, categoryId: 'other', accountId: 'card', note: 'one' });
+  const ids = (f) => BB.filterExpenses(data.expenses, f).map((e) => e.id);
+  assert.equal(ids({}).length, 4);
+  assert.deepEqual(ids({ from: '2026-02-10', to: '2026-03-09' }), ['r:2026-02-10', 'x']);
+  assert.deepEqual(ids({ type: 'single' }), ['x']);
+  assert.deepEqual(ids({ type: 'recurring', period: '2026-02', account: 'cash' }), ['r:2026-02-10']);
+  assert.deepEqual(ids({ period: '2026', category: 'other' }), ['x']);
+  const csv = BB.toCsv(data, BB.filterExpenses(data.expenses, { type: 'single' })).trim().split('\r\n');
+  assert.deepEqual(csv.slice(1), ['2026-02-10,5.00,EUR,Other,Credit card,one,no']);
+});
+
 test('toCsv quotes text and defuses formulas', () => {
   const data = BB.defaults();
   data.expenses.push({ id: '1', date: '2026-01-01', amount: 1205, categoryId: 'other', accountId: 'cash', note: '=1+1, "x"' });

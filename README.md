@@ -2,11 +2,11 @@
 
 An expense tracker that runs entirely in the browser: https://kochetovmike.github.io/browserbudget/
 
-- **Expenses** with category, account, date and note; filters, search and CSV export
+- **Expenses** with category, account, date and note; filters (period or custom dates, category, account, type), search, and CSV export of the filtered list
 - **Recurring payments**: weekly, monthly, quarterly, yearly, several times per period, or on dates you choose. They become expenses when due
 - **Categories and accounts**: 12 preset categories, bank, card and cash accounts, all editable, with an optional monthly limit per category
 - **Overview** by month or year: totals, trend, categories, accounts and upcoming payments
-- **Private and offline**: no account, no server. Data stays in the browser and can be saved to a file
+- **Private and offline**: no account, no server. Data stays in the browser and can be saved to a JSON file
 
 ## Your data
 

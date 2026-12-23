@@ -46,7 +46,10 @@
   }
 
   BB.files = {
-    download: download,
+    // The byte order mark makes Excel read the file as UTF-8.
+    downloadCsv: function (label, list) {
+      download('browserbudget-' + label + '.csv', '\uFEFF' + BB.toCsv(BB.store.get(), list), 'text/csv');
+    },
     canSaveAgain: async function () { return PICKER && !!(await getHandle()); },
     // Resolves to false if the file holds changes this browser has not seen; pass force to overwrite them.
     save: async function (force) {

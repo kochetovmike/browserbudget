@@ -24,7 +24,7 @@ Each page is a folder with an `index.html` (`./` is the Overview) that loads cla
 1. `src/core.js`: all logic (money, dates, schedules, summaries, file validation, CSV). No DOM or storage access: Node tests load it directly.
 2. `src/store.js`: `BB.store`, the localStorage layer.
 3. `src/ui.js`: `BB.ui`, formatting, dialogs, toast with undo, the expense form and table shared by pages.
-4. `src/files.js` (Settings page only), `src/pages/<page>.js`, then `src/nav.js` (sidebar) and `src/pwa.js` (service worker, install note).
+4. `src/files.js` (Settings and Expenses only: budget files, CSV download), `src/pages/<page>.js`, then `src/nav.js` (sidebar) and `src/pwa.js` (service worker, install note).
 
 A page script passes its `render` to `BB.ui.start()`, which posts due recurring payments and re-renders after every data change, including changes from other tabs.
 

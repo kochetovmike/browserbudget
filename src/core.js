@@ -174,6 +174,15 @@
   function total(list) { return list.reduce(function (sum, e) { return sum + e.amount; }, 0); }
   // period: '2026-12' or '2026'
   function inPeriod(list, period) { return list.filter(function (e) { return e.date.indexOf(period + '-') === 0; }); }
+  // Every filter is optional: period ('2026-12', '2026'), from, to, category, account, type ('single' or 'recurring'),
+  // and test, a function for anything else. Newest first.
+  function filterExpenses(list, f) {
+    return list.filter(function (e) {
+      return (!f.period || e.date.indexOf(f.period + '-') === 0) && (!f.from || e.date >= f.from) && (!f.to || e.date <= f.to)
+        && (!f.category || e.categoryId === f.category) && (!f.account || e.accountId === f.account)
+        && (!f.type || (f.type === 'recurring') === !!e.recurringId) && (!f.test || f.test(e));
+    }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  }
   // [{ id, amount }] by descending amount; key is 'categoryId' or 'accountId'
   function groupBy(list, key) {
     var sums = new Map();
@@ -281,14 +290,15 @@
     return out;
   }
 
-  function toCsv(data) {
+  // `list` is the part of data.expenses to export; all of them if left out.
+  function toCsv(data, list) {
     var names = function (list) { return new Map(list.map(function (x) { return [x.id, x.name]; })); };
     var categories = names(data.categories), accounts = names(data.accounts);
     function cell(text) {
       if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; // spreadsheets would run it as a formula
       return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
     }
-    var lines = data.expenses.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).map(function (e) {
+    var lines = (list || data.expenses).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).map(function (e) {
       return [e.date, (e.amount / 100).toFixed(2), data.currency, categories.get(e.categoryId), accounts.get(e.accountId), e.note, e.recurringId ? 'yes' : 'no'].map(cell).join(',');
     });
     return ['Date,Amount,Currency,Category,Account,Note,Recurring'].concat(lines).join('\r\n') + '\r\n';
@@ -299,7 +309,7 @@
     addDays: addDays, addMonths: addMonths, shiftMonth: shiftMonth, monthEnd: monthEnd, diffDays: diffDays, isDate: isDate, today: today,
     parseAmount: parseAmount, checkSchedule: checkSchedule, occurrences: occurrences, describe: describe, yearlyCost: yearlyCost,
     postDue: postDue, setPaused: setPaused, upcoming: upcoming,
-    total: total, inPeriod: inPeriod, groupBy: groupBy, monthTotals: monthTotals,
+    total: total, inPeriod: inPeriod, filterExpenses: filterExpenses, groupBy: groupBy, monthTotals: monthTotals,
     newId: newId, defaults: defaults, normalize: normalize, toCsv: toCsv
   };
   if (typeof module !== 'undefined') module.exports = BB;

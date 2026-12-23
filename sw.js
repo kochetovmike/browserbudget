@@ -1,6 +1,6 @@
 // BrowserBudget service worker: makes the site installable and usable offline.
 // Bump VERSION whenever you deploy changes so installed copies pick them up.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'browserbudget-' + VERSION;
 
 // Paths are relative to this file, so the app works from a subfolder (e.g. GitHub Pages).

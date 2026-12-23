@@ -62,8 +62,7 @@
       + current.expenses.length + ' expenses and ' + current.recurring.length + ' recurring payments stored here.', 'Replace', load);
   }));
   document.getElementById('csv').addEventListener('click', function () {
-    // The byte order mark makes Excel read the file as UTF-8.
-    files.download('browserbudget-' + BB.today() + '.csv', '\uFEFF' + BB.toCsv(store.get()), 'text/csv');
+    files.downloadCsv('all-' + BB.today());
   });
   document.getElementById('delete-all').addEventListener('click', function () {
     ui.confirmDialog('Delete all data?', 'All expenses, recurring payments, categories and accounts in this browser are deleted. Saved files are not touched.', 'Delete everything', function () {
